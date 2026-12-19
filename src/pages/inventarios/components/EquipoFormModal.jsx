@@ -1,7 +1,15 @@
 // src/pages/inventarios/components/EquipoFormModal.jsx
 import { useState, useRef, useEffect } from 'react';
 import { FaTimes, FaPlus, FaEdit, FaCamera, FaCloudUploadAlt } from 'react-icons/fa';
-import { PERFILES, ESQUEMAS, ESTADOS, OBSERVACIONES } from '../constants/equipo';
+import {
+  PERFILES,
+  ESQUEMAS,
+  ESTADOS,
+  OBSERVACIONES,
+  OBSERVACION_OTRO,
+  parseObservaciones,
+  joinObservaciones,
+} from '../constants/equipo';
 
 const getInitialFormData = (equipo) => ({
   serial: equipo?.serial || '',
@@ -36,6 +44,27 @@ const EquipoFormModal = ({ isOpen, onClose, onSave, equipo, loading }) => {
   );
 
   const set = (field) => (e) => setFormData((prev) => ({ ...prev, [field]: e.target.value }));
+
+  const observaciones = parseObservaciones(formData.observaciones);
+  const canWriteNote = observaciones.includes(OBSERVACION_OTRO);
+  // Incluye las del equipo que ya no estén en el catálogo, para no ocultarlas
+  const opcionesObservacion = [
+    ...new Set([...OBSERVACIONES, ...parseObservaciones(equipo?.observaciones)]),
+  ];
+
+  const toggleObservacion = (option) =>
+    setFormData((prev) => {
+      const list = parseObservaciones(prev.observaciones);
+      const removing = list.includes(option);
+      return {
+        ...prev,
+        observaciones: joinObservaciones(
+          removing ? list.filter((o) => o !== option) : [...list, option],
+        ),
+        // Al quitar "Otro", la nota que lo explicaba deja de aplicar
+        nota: removing && option === OBSERVACION_OTRO ? '' : prev.nota,
+      };
+    });
 
   const pickFile = (file) => {
     if (!file || !file.type.startsWith('image/')) return;
@@ -152,15 +181,24 @@ const EquipoFormModal = ({ isOpen, onClose, onSave, equipo, loading }) => {
                   </div>
                 </div>
 
-                <div>
-                  <Label>Observaciones</Label>
-                  <select value={formData.observaciones} onChange={set('observaciones')} className="input">
-                    <option value="">Seleccionar observación</option>
-                    {OBSERVACIONES.map((o) => (
-                      <option key={o} value={o}>{o}</option>
+                <fieldset>
+                  <legend className="mb-1.5 text-sm font-medium text-icsi-titleform">
+                    Observaciones (puedes elegir varias)
+                  </legend>
+                  <div className="grid grid-cols-1 gap-x-4 gap-y-2 rounded-icsi border border-icsi-border p-3 sm:grid-cols-2">
+                    {opcionesObservacion.map((o) => (
+                      <label key={o} className="flex cursor-pointer items-start gap-2 text-sm text-icsi-text">
+                        <input
+                          type="checkbox"
+                          checked={observaciones.includes(o)}
+                          onChange={() => toggleObservacion(o)}
+                          className="mt-0.5 accent-[#DC142B]"
+                        />
+                        {o}
+                      </label>
                     ))}
-                  </select>
-                </div>
+                  </div>
+                </fieldset>
 
                 <div>
                   <Label>Nota (opcional)</Label>
@@ -168,8 +206,13 @@ const EquipoFormModal = ({ isOpen, onClose, onSave, equipo, loading }) => {
                     value={formData.nota}
                     onChange={set('nota')}
                     rows={3}
-                    className="input resize-none"
-                    placeholder="Notas adicionales sobre el equipo..."
+                    disabled={!canWriteNote}
+                    className="input resize-none disabled:cursor-not-allowed disabled:opacity-60"
+                    placeholder={
+                      canWriteNote
+                        ? 'Notas adicionales sobre el equipo...'
+                        : 'Elige la observación «Otro» para escribir una nota'
+                    }
                   />
                 </div>
               </div>
