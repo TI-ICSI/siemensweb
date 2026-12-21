@@ -13,7 +13,7 @@ const formatDate = (value) => {
 };
 
 const RecentInventoryTable = ({ inventories, onViewDetails, onViewAll }) => (
-  <div className="card h-full !p-0 overflow-hidden">
+  <div className="card h-full p-0! overflow-hidden">
     <div className="flex items-center justify-between px-6 py-5">
       <h3 className="text-lg font-semibold text-icsi-titleform">Inventarios recientes</h3>
       <button

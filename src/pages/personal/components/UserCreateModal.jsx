@@ -136,14 +136,14 @@ const UserCreateModal = ({ isOpen, onClose, onCreate }) => {
                   {showPassword ? <FaEyeSlash size={16} /> : <FaEye size={16} />}
                 </button>
               </div>
-              <button type="button" onClick={handleGenerate} className="btn-secondary !px-3" title="Generar contraseña">
+              <button type="button" onClick={handleGenerate} className="btn-secondary px-3!" title="Generar contraseña">
                 <FaMagic size={14} />
               </button>
               <button
                 type="button"
                 onClick={handleCopy}
                 disabled={!form.password}
-                className="btn-secondary !px-3 disabled:opacity-50"
+                className="btn-secondary px-3! disabled:opacity-50"
                 title="Copiar contraseña"
               >
                 {copied ? <FaCheck size={14} className="text-green-600" /> : <FaCopy size={14} />}

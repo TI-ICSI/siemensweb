@@ -29,7 +29,7 @@ const StatsCard = ({ id, title, value, icon, tone = 'red', trend = 'flat', trend
   const data = spark.map((v) => ({ v }));
 
   return (
-    <div className={`overflow-hidden rounded-icsi-lg border bg-gradient-to-br p-5 shadow-icsi ${t.card}`}>
+    <div className={`overflow-hidden rounded-icsi-lg border bg-linear-to-br p-5 shadow-icsi ${t.card}`}>
       <div className="flex items-center gap-4">
         <div className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-full ${t.icon}`}>
           {icon}

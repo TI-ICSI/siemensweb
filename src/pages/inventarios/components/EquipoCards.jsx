@@ -21,10 +21,10 @@ const EquipoCards = ({ equipos, onOpen, onEdit, onDelete, loading }) => {
               onKeyDown={(e) => e.key === 'Enter' && onOpen(eq)}
               tabIndex={0}
               role="button"
-              className="group card cursor-pointer overflow-hidden !p-0 transition-shadow hover:shadow-icsi-lg focus:outline-none focus:ring-4 focus:ring-icsi-primary/10"
+              className="group card cursor-pointer overflow-hidden p-0! transition-shadow hover:shadow-icsi-lg focus:outline-hidden focus:ring-4 focus:ring-icsi-primary/10"
             >
               {/* Foto */}
-              <div className="relative aspect-[4/3] bg-icsi-background">
+              <div className="relative aspect-4/3 bg-icsi-background">
                 {thumb ? (
                   <img
                     src={thumb}

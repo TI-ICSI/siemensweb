@@ -47,7 +47,7 @@ const Field = ({ Icon, label, children }) => (
     </div>
     <div className="min-w-0">
       <p className="text-xs font-semibold uppercase tracking-wider text-icsi-textLight">{label}</p>
-      <div className="mt-0.5 break-words font-semibold text-icsi-titleform">{children}</div>
+      <div className="mt-0.5 wrap-break-word font-semibold text-icsi-titleform">{children}</div>
     </div>
   </div>
 );
@@ -202,14 +202,14 @@ const Perfil = ({ user, onUpdateName }) => {
                       />
                       {nameError && <p className="text-xs font-normal text-red-600">{nameError}</p>}
                       <div className="flex gap-2">
-                        <button type="submit" disabled={savingName} className="btn-primary !px-4 !py-2 text-sm">
+                        <button type="submit" disabled={savingName} className="btn-primary px-4! py-2! text-sm">
                           {savingName ? 'Guardando...' : 'Guardar'}
                         </button>
                         <button
                           type="button"
                           onClick={cancelEditName}
                           disabled={savingName}
-                          className="btn-secondary !px-4 !py-2 text-sm"
+                          className="btn-secondary px-4! py-2! text-sm"
                         >
                           Cancelar
                         </button>
@@ -292,7 +292,7 @@ const Perfil = ({ user, onUpdateName }) => {
         </div>
 
         {/* Actividad reciente (self-start: no se estira a la altura de la otra tarjeta) */}
-        <div className="card self-start !p-5">
+        <div className="card self-start p-5!">
           <div className="flex items-center gap-3">
             <div className="flex h-9 w-9 items-center justify-center rounded-icsi bg-icsi-primary/10 text-icsi-primary">
               <FaHistory size={15} />

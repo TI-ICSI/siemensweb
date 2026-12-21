@@ -47,7 +47,7 @@ const UserRoleModal = ({ isOpen, user, onClose, onSave }) => {
                 value={r.value}
                 checked={role === r.value}
                 onChange={() => setRole(r.value)}
-                className="mt-1 accent-[#DC142B]"
+                className="mt-1 accent-icsi-primary"
               />
               <div>
                 <p className="text-sm font-semibold text-icsi-titleform">{r.label}</p>

@@ -90,7 +90,7 @@ const getInitialFormData = (inventory) => {
 
     return (
       <div className="fixed inset-0 z-50 overflow-y-auto">
-      <div className="fixed inset-0 bg-black bg-opacity-50 transition-opacity" onClick={onClose} />
+      <div className="fixed inset-0 bg-black/50 transition-opacity" onClick={onClose} />
       
       <div className="flex min-h-full items-center justify-center p-4">
       <div className="relative bg-white rounded-icsi-lg shadow-xl max-w-2xl w-full transform transition-all animate-fade-in">
@@ -121,7 +121,7 @@ const getInitialFormData = (inventory) => {
                   type="number"
                   value={formData.anio}
                   onChange={(e) => setFormData({...formData, anio: parseInt(e.target.value)})}
-                  className="w-full px-3 py-2 border border-icsi-border rounded-icsi focus:outline-none focus:ring-2 focus:ring-icsi-primary/20 focus:border-icsi-primary"
+                  className="w-full px-3 py-2 border border-icsi-border rounded-icsi focus:outline-hidden focus:ring-2 focus:ring-icsi-primary/20 focus:border-icsi-primary"
                   placeholder={inventory ? "Opcional" : "Ej: 2024"}
                   required={!inventory}
                   min="2020"
@@ -142,7 +142,7 @@ const getInitialFormData = (inventory) => {
                 <select
                   value={formData.mes}
                   onChange={(e) => setFormData({...formData, mes: e.target.value})}
-                  className="w-full px-3 py-2 border border-icsi-border rounded-icsi focus:outline-none focus:ring-2 focus:ring-icsi-primary/20 focus:border-icsi-primary"
+                  className="w-full px-3 py-2 border border-icsi-border rounded-icsi focus:outline-hidden focus:ring-2 focus:ring-icsi-primary/20 focus:border-icsi-primary"
                   required={!inventory}
                 >
                   <option value="">{inventory ? '-- Mantener actual --' : 'Seleccionar mes'}</option>
@@ -160,7 +160,7 @@ const getInitialFormData = (inventory) => {
                 <select
                   value={formData.inmueble}
                   onChange={(e) => setFormData({...formData, inmueble: e.target.value})}
-                  className="w-full px-3 py-2 border border-icsi-border rounded-icsi focus:outline-none focus:ring-2 focus:ring-icsi-primary/20 focus:border-icsi-primary"
+                  className="w-full px-3 py-2 border border-icsi-border rounded-icsi focus:outline-hidden focus:ring-2 focus:ring-icsi-primary/20 focus:border-icsi-primary"
                   required={!inventory}
                 >
                   <option value="">{inventory ? '-- Mantener actual --' : 'Seleccionar inmueble'}</option>
@@ -178,7 +178,7 @@ const getInitialFormData = (inventory) => {
                 <select
                   value={formData.estado}
                   onChange={(e) => setFormData({...formData, estado: e.target.value})}
-                  className="w-full px-3 py-2 border border-icsi-border rounded-icsi focus:outline-none focus:ring-2 focus:ring-icsi-primary/20 focus:border-icsi-primary"
+                  className="w-full px-3 py-2 border border-icsi-border rounded-icsi focus:outline-hidden focus:ring-2 focus:ring-icsi-primary/20 focus:border-icsi-primary"
                   required={!inventory}
                 >
                   <option value="">{inventory ? '-- Mantener actual --' : 'Seleccionar estado'}</option>
@@ -204,7 +204,7 @@ const getInitialFormData = (inventory) => {
                 <select
                   value={formData.status}
                   onChange={(e) => setFormData({...formData, status: e.target.value})}
-                  className="w-full px-3 py-2 border border-icsi-border rounded-icsi focus:outline-none focus:ring-2 focus:ring-icsi-primary/20 focus:border-icsi-primary"
+                  className="w-full px-3 py-2 border border-icsi-border rounded-icsi focus:outline-hidden focus:ring-2 focus:ring-icsi-primary/20 focus:border-icsi-primary"
                 >
                   <option value="activo">Activo</option>
                   <option value="en_progreso">En Progreso</option>

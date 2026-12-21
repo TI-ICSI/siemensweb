@@ -34,7 +34,7 @@ const UsersTable = ({ users, currentUid, loading, onChangeRole, onToggleActive, 
   }
 
   return (
-    <div className="card overflow-hidden !p-0">
+    <div className="card overflow-hidden p-0!">
       <div className="overflow-x-auto">
         <table className="w-full min-w-[760px]">
           <thead className="border-b border-icsi-border bg-icsi-background/60">

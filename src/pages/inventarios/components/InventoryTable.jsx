@@ -45,7 +45,7 @@ const InventoryTable = ({ inventories, onViewDetails, loading }) => {
   }
 
   return (
-    <div className="card overflow-hidden !p-0">
+    <div className="card overflow-hidden p-0!">
       <div className="overflow-x-auto">
         <table className="w-full min-w-[760px]">
           <thead className="border-b border-icsi-border bg-icsi-background/60">
@@ -70,7 +70,7 @@ const InventoryTable = ({ inventories, onViewDetails, loading }) => {
                   onKeyDown={(e) => e.key === 'Enter' && onViewDetails(inv.id)}
                   tabIndex={0}
                   role="link"
-                  className="group cursor-pointer transition-colors hover:bg-icsi-background/60 focus:bg-icsi-background/60 focus:outline-none"
+                  className="group cursor-pointer transition-colors hover:bg-icsi-background/60 focus:bg-icsi-background/60 focus:outline-hidden"
                 >
                   {/* Inmueble */}
                   <td className="whitespace-nowrap py-4 pl-6 pr-4">
@@ -89,7 +89,7 @@ const InventoryTable = ({ inventories, onViewDetails, loading }) => {
 
                   {/* Equipos */}
                   <td className="whitespace-nowrap px-4 py-4">
-                    <span className="inline-flex min-w-[2.5rem] justify-center rounded-full bg-icsi-primary/10 px-2.5 py-1 text-sm font-semibold text-icsi-primary">
+                    <span className="inline-flex min-w-10 justify-center rounded-full bg-icsi-primary/10 px-2.5 py-1 text-sm font-semibold text-icsi-primary">
                       {(inv.totalEquipos || 0).toLocaleString()}
                     </span>
                   </td>

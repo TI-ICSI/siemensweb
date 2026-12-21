@@ -55,7 +55,7 @@ const EquiposTable = ({ equipos, loading, selectedCount, searching = false }) =>
   const shown = equipos.slice(0, limit);
 
   return (
-    <div className="card !p-0 overflow-hidden">
+    <div className="card p-0! overflow-hidden">
       <div className="overflow-x-auto">
         <table className="w-full min-w-[720px]">
           <thead className="border-b border-icsi-border bg-icsi-background/60">
@@ -95,7 +95,7 @@ const EquiposTable = ({ equipos, loading, selectedCount, searching = false }) =>
         {shown.length < equipos.length && (
           <button
             onClick={() => setLimit((l) => l + PAGE_SIZE)}
-            className="btn-secondary !px-3 !py-1.5 text-sm"
+            className="btn-secondary px-3! py-1.5! text-sm"
           >
             Mostrar {Math.min(PAGE_SIZE, equipos.length - shown.length)} más
           </button>

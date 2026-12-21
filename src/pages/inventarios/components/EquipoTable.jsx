@@ -15,7 +15,7 @@ const EquipoTable = ({ equipos, onOpen, loading }) => {
   if (equipos.length === 0) return <EquipoEmpty />;
 
   return (
-    <div className="card overflow-hidden !p-0">
+    <div className="card overflow-hidden p-0!">
       <div className="overflow-x-auto">
         <table className="w-full min-w-[860px]">
           <thead className="border-b border-icsi-border bg-icsi-background/60">
@@ -41,7 +41,7 @@ const EquipoTable = ({ equipos, onOpen, loading }) => {
                   onKeyDown={(e) => e.key === 'Enter' && onOpen(eq)}
                   tabIndex={0}
                   role="button"
-                  className="group cursor-pointer transition-colors hover:bg-icsi-background/60 focus:bg-icsi-background/60 focus:outline-none"
+                  className="group cursor-pointer transition-colors hover:bg-icsi-background/60 focus:bg-icsi-background/60 focus:outline-hidden"
                 >
                   <td className="whitespace-nowrap py-2.5 pl-6 pr-4 font-mono text-sm font-semibold text-icsi-titleform">
                     {eq.serial}

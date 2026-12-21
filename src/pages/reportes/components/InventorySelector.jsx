@@ -90,7 +90,7 @@ const InventorySelector = ({
     return (
       <div className="card">
         <div className="animate-pulse space-y-3">
-          <div className="h-5 w-1/4 rounded bg-gray-200" />
+          <div className="h-5 w-1/4 rounded-sm bg-gray-200" />
           <div className="h-40 rounded-icsi bg-gray-100" />
         </div>
       </div>
@@ -112,7 +112,7 @@ const InventorySelector = ({
   const visiblesSeleccionados = visibles.filter((i) => selectedInventarios.includes(i.id)).length;
 
   return (
-    <div className="card !p-0 overflow-hidden">
+    <div className="card p-0! overflow-hidden">
       {/* Encabezado */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-icsi-border p-5">
         <div>
@@ -123,14 +123,14 @@ const InventorySelector = ({
           <button
             onClick={() => onSelectAll(visibles.map((inv) => inv.id))}
             disabled={visibles.length === 0}
-            className="btn-secondary !px-3 !py-2 text-sm disabled:opacity-40"
+            className="btn-secondary px-3! py-2! text-sm disabled:opacity-40"
           >
             Seleccionar visibles ({visibles.length})
           </button>
           <button
             onClick={onClear}
             disabled={selectedInventarios.length === 0}
-            className="btn-secondary !px-3 !py-2 text-sm disabled:opacity-40"
+            className="btn-secondary px-3! py-2! text-sm disabled:opacity-40"
           >
             Limpiar selección
           </button>
@@ -153,7 +153,7 @@ const InventorySelector = ({
             </button>
           </div>
 
-          <div className="max-h-[26rem] space-y-4 overflow-y-auto pr-1">
+          <div className="max-h-104 space-y-4 overflow-y-auto pr-1">
             <Group title="Año" selected={anios.length}>
               {aniosOpts.map((a) => (
                 <Check
@@ -192,10 +192,10 @@ const InventorySelector = ({
         </aside>
 
         {/* DERECHA: inventarios que cumplen los filtros */}
-        <section className="flex min-h-[18rem] flex-col">
-          <div className="max-h-[26rem] flex-1 overflow-y-auto p-5">
+        <section className="flex min-h-72 flex-col">
+          <div className="max-h-104 flex-1 overflow-y-auto p-5">
             {!hayFiltro ? (
-              <div className="flex h-full min-h-[14rem] flex-col items-center justify-center text-center">
+              <div className="flex h-full min-h-56 flex-col items-center justify-center text-center">
                 <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-icsi-primary/10 text-icsi-primary">
                   <FaFilter size={18} />
                 </div>
@@ -205,7 +205,7 @@ const InventorySelector = ({
                 </p>
               </div>
             ) : visibles.length === 0 ? (
-              <div className="flex h-full min-h-[14rem] items-center justify-center text-center">
+              <div className="flex h-full min-h-56 items-center justify-center text-center">
                 <p className="text-sm text-icsi-text">Ningún inventario coincide con esos filtros.</p>
               </div>
             ) : (
