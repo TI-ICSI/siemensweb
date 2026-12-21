@@ -25,6 +25,7 @@ import EquipoImageModal from './components/EquipoImageModal';
 import DeleteConfirmModal from './components/DeleteConfirmModal';
 import EquipoDeleteConfirmModal from './components/EquipoDeleteConfirmModal';
 import InventoryFormModal from './components/InventoryFormModal';
+import DeleteCountdown from './components/DeleteCountdown';
 import ExportProgressModal from '../../components/ExportProgressModal';
 import useInventarioDetalle from './hooks/useInventarioDetalle';
 import { exportInventory } from '../../services/exportService';
@@ -291,6 +292,8 @@ const InventarioDetalle = () => {
                       {inventario?.createdByName && <InfoChip Icon={FaUser}>{inventario.createdByName}</InfoChip>}
                       {created && <InfoChip Icon={FaCalendarAlt}>{created}</InfoChip>}
                     </div>
+
+                    <DeleteCountdown inventario={inventario} />
                   </div>
                 </div>
 
