@@ -110,7 +110,7 @@ const UserSelector = ({ selectedUsers, onUserToggle, disabled = false }) => {
                     placeholder="Buscar usuario..."
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
-                    className="w-full pl-8 pr-3 py-1.5 text-sm border border-icsi-border rounded-icsi focus:outline-none focus:ring-2 focus:ring-icsi-primary/20"
+                    className="w-full pl-8 pr-3 py-1.5 text-sm border border-icsi-border rounded-icsi focus:outline-hidden focus:ring-2 focus:ring-icsi-primary/20"
                   />
                 </div>
               </div>

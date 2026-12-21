@@ -89,12 +89,12 @@ const Login = () => {
   return (
     <div className="min-h-screen grid lg:grid-cols-2 bg-icsi-background">
       {/* Panel de marca (solo escritorio) */}
-      <aside className="relative hidden lg:flex flex-col justify-between overflow-hidden bg-gradient-to-br from-icsi-primary to-[#8F0D1C] p-12 text-white">
+      <aside className="relative hidden lg:flex flex-col justify-between overflow-hidden bg-linear-to-br from-icsi-primary to-[#8F0D1C] p-12 text-white">
         {/* Formas decorativas */}
-        <div className="absolute -top-28 -right-24 h-80 w-80 rotate-[35deg] rounded-[4rem] bg-white/10" />
-        <div className="absolute -top-8 -right-44 h-80 w-80 rotate-[20deg] rounded-[4rem] bg-white/5" />
-        <div className="absolute -bottom-32 -left-28 h-96 w-96 rotate-[35deg] rounded-[4.5rem] bg-black/10" />
-        <div className="absolute bottom-24 -left-48 h-80 w-80 rotate-[20deg] rounded-[4rem] bg-white/5" />
+        <div className="absolute -top-28 -right-24 h-80 w-80 rotate-35 rounded-[4rem] bg-white/10" />
+        <div className="absolute -top-8 -right-44 h-80 w-80 rotate-20 rounded-[4rem] bg-white/5" />
+        <div className="absolute -bottom-32 -left-28 h-96 w-96 rotate-35 rounded-[4.5rem] bg-black/10" />
+        <div className="absolute bottom-24 -left-48 h-80 w-80 rotate-20 rounded-[4rem] bg-white/5" />
 
         <div className="relative z-10">
           {/* El logo es de color: se convierte a blanco para el fondo rojo */}
@@ -170,7 +170,7 @@ const Login = () => {
                   <button
                     type="button"
                     onClick={() => setMode('reset')}
-                    className="text-sm font-medium text-icsi-primary hover:underline focus:outline-none"
+                    className="text-sm font-medium text-icsi-primary hover:underline focus:outline-hidden"
                   >
                     ¿Olvidaste tu contraseña?
                   </button>

@@ -6,7 +6,7 @@ const DeleteConfirmModal = ({ isOpen, onClose, onConfirm, inventoryName, loading
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto">
-      <div className="fixed inset-0 bg-black bg-opacity-50 transition-opacity" onClick={onClose} />
+      <div className="fixed inset-0 bg-black/50 transition-opacity" onClick={onClose} />
       
       <div className="flex min-h-full items-center justify-center p-4">
         <div className="relative bg-white rounded-icsi-lg shadow-xl max-w-md w-full transform transition-all animate-fade-in">

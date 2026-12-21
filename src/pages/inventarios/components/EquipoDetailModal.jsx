@@ -93,13 +93,13 @@ const EquipoDetailModal = ({ isOpen, equipo, onClose, onEdit, onDelete, onViewIm
                   className="group relative block w-full overflow-hidden rounded-icsi-lg border border-icsi-border bg-icsi-background"
                   title="Ver imagen completa"
                 >
-                  <img src={equipo.imagenUrl} alt={equipo.serial} className="aspect-[4/3] w-full object-cover" />
+                  <img src={equipo.imagenUrl} alt={equipo.serial} className="aspect-4/3 w-full object-cover" />
                   <span className="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-lg bg-black/55 text-white transition-colors group-hover:bg-black/75">
                     <FaSearchPlus size={14} />
                   </span>
                 </button>
               ) : (
-                <div className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-2 rounded-icsi-lg border border-dashed border-icsi-border bg-icsi-background text-icsi-textLight">
+                <div className="flex aspect-4/3 w-full flex-col items-center justify-center gap-2 rounded-icsi-lg border border-dashed border-icsi-border bg-icsi-background text-icsi-textLight">
                   <FaImage size={32} />
                   <span className="text-sm">Sin imagen</span>
                 </div>

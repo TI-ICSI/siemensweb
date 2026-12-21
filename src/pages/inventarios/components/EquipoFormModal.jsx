@@ -192,7 +192,7 @@ const EquipoFormModal = ({ isOpen, onClose, onSave, equipo, loading }) => {
                           type="checkbox"
                           checked={observaciones.includes(o)}
                           onChange={() => toggleObservacion(o)}
-                          className="mt-0.5 accent-[#DC142B]"
+                          className="mt-0.5 accent-icsi-primary"
                         />
                         {o}
                       </label>
@@ -237,7 +237,7 @@ const EquipoFormModal = ({ isOpen, onClose, onSave, equipo, loading }) => {
                   onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
                   onDragLeave={() => setDragging(false)}
                   onDrop={handleDrop}
-                  className={`relative flex aspect-[4/3] w-full cursor-pointer items-center justify-center overflow-hidden rounded-icsi-lg border-2 border-dashed transition-colors ${
+                  className={`relative flex aspect-4/3 w-full cursor-pointer items-center justify-center overflow-hidden rounded-icsi-lg border-2 border-dashed transition-colors ${
                     dragging
                       ? 'border-icsi-primary bg-icsi-primary/5'
                       : 'border-icsi-border bg-icsi-background hover:border-icsi-primary/50'
